@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Modern To-Do App</title>
+   <link rel="stylesheet" href="style.css">
+   <script src="script.js"></script>
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1>📋 TaskFlow</h1>
+            <p>Organize your life, one task at a time</p>
+        </header>
+
+        <div class="add-task-section">
+            <form class="task-form" id="taskForm">
+                <input type="text" class="form-control" id="taskInput" placeholder="What needs to be done?" required>
+                <div class="input-group">
+                    <input type="date" class="form-control" id="taskDate" required>
+                    <input type="time" class="form-control" id="taskTime" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span>➕</span>
+                    <span>Add Task</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="lists-section">
+            <div class="lists-header">
+                <h2 class="lists-title">My Tasks</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </div>
+            
+            <div class="task-list" id="taskList">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state-icon">📝</div>
+                <h3>No tasks yet</h3>
+                <p>Add your first task to get started!</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalTasks">0</div>
+                <div class="stat-label">Total Tasks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="activeTasks">0</div>
+                <div class="stat-label">Active</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="completedTasks">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="todayTasks">0</div>
+                <div class="stat-label">Due Today</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="form-control" id="editTaskInput" placeholder="Task description">
+                <input type="date" class="form-control" id="editTaskDate">
+                <input type="time" class="form-control" id="editTaskTime">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
